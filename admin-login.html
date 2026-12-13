@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin sign in | TEENZDEV</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B0C10">
+  <link rel="icon" href="assets/icons/favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="assets/icons/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script defer src="assets/js/config.js"></script>
+  <script type="module" src="assets/js/admin/login.js"></script>
+</head>
+<body>
+  <a class="a-skip" href="#login-form">Skip to form</a>
+
+  <main class="login">
+    <div class="login__card">
+      <img class="login__logo" src="assets/images/teenzdev-logo.png" alt="TEENZDEV" width="800" height="303">
+      <h1 class="login__title">Admin sign in</h1>
+      <p class="login__sub">Manage the TEENZDEV website. Authorised staff only.</p>
+
+      <div class="notice notice--warn" id="setup-notice" hidden>
+        <strong>Supabase is not connected yet.</strong>
+        <span>Add the project URL and anon key to <code>assets/js/config.js</code>, then run <code>supabase/schema.sql</code>. See <code>supabase/README.md</code>.</span>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="admin-field" id="email-field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required placeholder="you@example.com">
+          <p class="error" id="email-error" hidden></p>
+        </div>
+
+        <div class="admin-field" id="password-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Your password">
+          <p class="error" id="password-error" hidden></p>
+        </div>
+
+        <label class="admin-check">
+          <input type="checkbox" id="show-password"> Show password
+        </label>
+
+        <button class="a-btn a-btn--primary a-btn--block" type="submit" id="login-submit">
+          <span>Sign in</span>
+        </button>
+
+        <p class="form-status" id="login-status" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <a class="login__back" href="index.html">← Back to the website</a>
+    </div>
+  </main>
+</body>
+</html>

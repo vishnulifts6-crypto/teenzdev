@@ -1,0 +1,13 @@
+{
+  "name": "teenzdev",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TEENZDEV — static studio website",
+  "scripts": {
+    "dev": "python -m http.server 8080",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  }
+}

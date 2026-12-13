@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin dashboard | TEENZDEV</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B0C10">
+  <link rel="icon" href="assets/icons/favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="assets/icons/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <script defer src="assets/js/config.js"></script>
+  <script type="module" src="assets/js/admin/dashboard.js"></script>
+</head>
+<body>
+  <a class="a-skip" href="#view-main">Skip to content</a>
+
+  <div class="admin">
+    <aside class="sidebar">
+      <img class="sidebar__logo" src="assets/images/teenzdev-logo.png" alt="TEENZDEV" width="800" height="303">
+      <p class="sidebar__label">Website admin</p>
+
+      <nav class="sidebar__nav" aria-label="Admin sections">
+        <button class="sidebar__link" type="button" data-view="overview" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Overview
+        </button>
+        <button class="sidebar__link" type="button" data-view="theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 3 3 0 0 0 0-6 3 3 0 0 1 0-6" stroke-linejoin="round"/></svg>
+          Theme
+        </button>
+        <button class="sidebar__link" type="button" data-view="projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9" stroke-linecap="round"/></svg>
+          Projects
+          <span class="sidebar__badge" data-badge="projects">0</span>
+        </button>
+        <button class="sidebar__link" type="button" data-view="services">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Services
+          <span class="sidebar__badge" data-badge="services">0</span>
+        </button>
+        <button class="sidebar__link" type="button" data-view="content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13" stroke-linecap="round"/></svg>
+          Content
+        </button>
+        <button class="sidebar__link" type="button" data-view="testimonials">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12Z" stroke-linejoin="round"/></svg>
+          Testimonials
+          <span class="sidebar__badge" data-badge="testimonials">0</span>
+        </button>
+        <button class="sidebar__link" type="button" data-view="enquiries">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Enquiries
+          <span class="sidebar__badge" data-badge="enquiries">0</span>
+        </button>
+        <button class="sidebar__link" type="button" data-view="seo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5" stroke-linecap="round"/></svg>
+          SEO &amp; social
+        </button>
+      </nav>
+
+      <div class="sidebar__foot">
+        <p class="sidebar__user" data-user-email>—</p>
+        <a class="sidebar__link" href="index.html" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 5H5v14h14v-5" stroke-linecap="round"/><path d="M14 4h6v6M20 4l-9 9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          View website
+        </a>
+        <button class="sidebar__link" type="button" id="sign-out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 17l5-5-5-5M20 12H9M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Sign out
+        </button>
+      </div>
+    </aside>
+
+    <main class="main" id="view-main">
+      <header class="topbar">
+        <div>
+          <h1 class="topbar__title" id="view-title">Overview</h1>
+          <p class="topbar__sub" id="view-sub">A live summary of the website content.</p>
+        </div>
+        <div class="topbar__actions">
+          <button class="a-btn a-btn--ghost a-btn--sm" type="button" id="refresh-all">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 1 0-2.3 5.6" stroke-linecap="round"/><path d="M20 5v6h-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      <div class="notice notice--warn" id="setup-banner" hidden></div>
+      <div class="notice notice--error" id="load-error" role="alert" hidden></div>
+
+      <!-- ================= Overview ================= -->
+      <section class="panel" data-panel="overview" aria-label="Overview">
+        <div class="stats">
+          <div class="stat">
+            <span class="stat__label">Total projects</span>
+            <strong class="stat__value" data-stat="projects">—</strong>
+            <span class="stat__foot" data-stat-foot="projects">Published and drafts</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Total services</span>
+            <strong class="stat__value" data-stat="services">—</strong>
+            <span class="stat__foot" data-stat-foot="services">Listed on the homepage</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Total enquiries</span>
+            <strong class="stat__value" data-stat="enquiries">—</strong>
+            <span class="stat__foot" data-stat-foot="enquiries">All messages</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Testimonials</span>
+            <strong class="stat__value" data-stat="testimonials">—</strong>
+            <span class="stat__foot" data-stat-foot="testimonials">Published quotes only</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title">Recent activity</h2>
+                <p class="card__text">Changes made from this admin panel.</p>
+              </div>
+            </div>
+            <div class="list" id="activity-list">
+              <p class="skeleton">Loading activity…</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title">Latest enquiries</h2>
+                <p class="card__text">Messages from the contact form.</p>
+              </div>
+              <button class="a-btn a-btn--ghost a-btn--sm" type="button" data-go="enquiries">Open enquiries</button>
+            </div>
+            <div class="list" id="recent-enquiries">
+              <p class="skeleton">Loading enquiries…</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Theme ================= -->
+      <section class="panel" data-panel="theme" aria-label="Theme customisation" hidden>
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">Site colours</h2>
+              <p class="card__text">Changes apply to every public page after you save. Reset returns to the original dark palette. The logo artwork is light, so keep the background dark.</p>
+            </div>
+          </div>
+
+          <div class="theme-layout">
+            <form class="form-grid" id="theme-form" novalidate>
+              <div class="admin-field">
+                <label for="theme-bg">Background</label>
+                <div class="color-row">
+                  <input type="color" id="theme-bg" data-theme-key="bg" value="#0b0c10" aria-label="Background colour picker">
+                  <input type="text" id="theme-bg-hex" data-theme-hex="bg" value="#0b0c10" maxlength="7" spellcheck="false">
+                  <span class="hint">Page</span>
+                </div>
+              </div>
+              <div class="admin-field">
+                <label for="theme-surface">Surface / cards</label>
+                <div class="color-row">
+                  <input type="color" id="theme-surface" data-theme-key="surface" value="#171922" aria-label="Surface colour picker">
+                  <input type="text" id="theme-surface-hex" data-theme-hex="surface" value="#171922" maxlength="7" spellcheck="false">
+                  <span class="hint">Panels</span>
+                </div>
+              </div>
+              <div class="admin-field">
+                <label for="theme-text">Text</label>
+                <div class="color-row">
+                  <input type="color" id="theme-text" data-theme-key="text" value="#f5f5f7" aria-label="Text colour picker">
+                  <input type="text" id="theme-text-hex" data-theme-hex="text" value="#f5f5f7" maxlength="7" spellcheck="false">
+                  <span class="hint">Body</span>
+                </div>
+              </div>
+              <div class="admin-field">
+                <label for="theme-muted">Secondary text</label>
+                <div class="color-row">
+                  <input type="color" id="theme-muted" data-theme-key="muted" value="#a1a1aa" aria-label="Secondary text colour picker">
+                  <input type="text" id="theme-muted-hex" data-theme-hex="muted" value="#a1a1aa" maxlength="7" spellcheck="false">
+                  <span class="hint">Muted</span>
+                </div>
+              </div>
+              <div class="admin-field">
+                <label for="theme-accent">Accent (primary)</label>
+                <div class="color-row">
+                  <input type="color" id="theme-accent" data-theme-key="accent" value="#9b83ff" aria-label="Accent colour picker">
+                  <input type="text" id="theme-accent-hex" data-theme-hex="accent" value="#9b83ff" maxlength="7" spellcheck="false">
+                  <span class="hint">Links</span>
+                </div>
+              </div>
+              <div class="admin-field">
+                <label for="theme-secondary">Accent (secondary)</label>
+                <div class="color-row">
+                  <input type="color" id="theme-secondary" data-theme-key="secondary" value="#f5f5f7" aria-label="Secondary accent colour picker">
+                  <input type="text" id="theme-secondary-hex" data-theme-hex="secondary" value="#f5f5f7" maxlength="7" spellcheck="false">
+                  <span class="hint">Highlights</span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="a-btn a-btn--primary" type="submit" id="theme-save">Save theme</button>
+                <button class="a-btn a-btn--ghost" type="button" id="theme-reset">Reset theme</button>
+              </div>
+            </form>
+
+            <div>
+              <p class="sidebar__label" style="padding:0 0 10px;">Live preview</p>
+              <div class="theme-preview" id="theme-preview" aria-label="Theme preview">
+                <p class="theme-preview__eyebrow">Independent studio</p>
+                <p class="theme-preview__title">We build <em>digital</em><br>experiences.</p>
+                <p class="theme-preview__text">Body text uses the secondary colour. Cards use the surface colour.</p>
+                <div class="theme-preview__card">
+                  <strong>Service card</strong>
+                  <p class="theme-preview__text">A short description sits here.</p>
+                </div>
+                <span class="theme-preview__btn">Start a project</span>
+                <span class="theme-preview__secondary">Secondary accent</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Projects ================= -->
+      <section class="panel" data-panel="projects" aria-label="Projects" hidden>
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title" id="project-form-title">Add a project</h2>
+              <p class="card__text">Published projects appear on the work page, the homepage and the detail page.</p>
+            </div>
+            <button class="a-btn a-btn--ghost a-btn--sm" type="button" id="project-new">New project</button>
+          </div>
+
+          <form class="form-grid" id="project-form" novalidate>
+            <input type="hidden" id="pj-id">
+
+            <div class="grid-2">
+              <div class="admin-field">
+                <label for="pj-title">Project title</label>
+                <input id="pj-title" name="title" type="text" required maxlength="90" placeholder="Kova Coffee Roasters">
+                <p class="error" data-error-for="pj-title" hidden></p>
+              </div>
+              <div class="admin-field">
+                <label for="pj-slug">Slug (URL)</label>
+                <input id="pj-slug" name="slug" type="text" required maxlength="60" placeholder="kova-coffee" spellcheck="false">
+                <p class="hint">Lowercase letters, numbers and dashes. Used in project-details.html?project=slug</p>
+                <p class="error" data-error-for="pj-slug" hidden></p>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="admin-field">
+                <label for="pj-category">Category</label>
+                <select id="pj-category" name="category">
+                  <option value="business">Business</option>
+                  <option value="ecommerce">E-commerce</option>
+                  <option value="restaurant">Restaurant</option>
+                  <option value="landing">Landing page</option>
+                  <option value="creative">Creative</option>
+                  <option value="portfolio">Portfolio</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="pj-category-label">Category label</label>
+                <input id="pj-category-label" name="category_label" type="text" maxlength="40" placeholder="Business Websites">
+              </div>
+              <div class="admin-field">
+                <label for="pj-year">Year</label>
+                <input id="pj-year" name="year" type="text" maxlength="4" placeholder="2026" inputmode="numeric">
+              </div>
+            </div>
+
+            <div class="admin-field">
+              <label for="pj-summary">Short summary</label>
+              <input id="pj-summary" name="summary" type="text" maxlength="200" placeholder="One sentence shown on the card.">
+            </div>
+
+            <div class="admin-field">
+              <label for="pj-description">Description</label>
+              <textarea id="pj-description" name="description" rows="6" placeholder="A full description. Leave a blank line between paragraphs."></textarea>
+            </div>
+
+            <div class="grid-2">
+              <div class="admin-field">
+                <label for="pj-tags">Tags</label>
+                <input id="pj-tags" name="tags" type="text" placeholder="HTML5, CSS3, JavaScript">
+                <p class="hint">Separate tags with commas.</p>
+              </div>
+              <div class="admin-field">
+                <label for="pj-live-url">Live website link</label>
+                <input id="pj-live-url" name="live_url" type="url" placeholder="https://example.com">
+                <p class="hint">Optional. Adds a "Visit live site" button on the detail page.</p>
+              </div>
+            </div>
+
+            <div class="admin-field">
+              <span class="label">Project image</span>
+              <div class="image-field">
+                <div class="image-field__preview" id="pj-image-preview">No image</div>
+                <div class="image-field__body">
+                  <input id="pj-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+                  <input id="pj-image-url" type="url" placeholder="Or paste an image URL">
+                  <p class="upload-status" id="pj-upload-status" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="admin-field">
+                <label for="pj-status">Visibility</label>
+                <select id="pj-status" name="status">
+                  <option value="draft">Draft (hidden)</option>
+                  <option value="published">Published</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="pj-sort">Sort order</label>
+                <input id="pj-sort" type="number" value="0" step="1" min="0">
+              </div>
+              <div class="admin-field" style="align-content:end;">
+                <label class="admin-check">
+                  <input type="checkbox" id="pj-featured"> Feature on the homepage
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="a-btn a-btn--primary" type="submit" id="project-save">Save project</button>
+              <button class="a-btn a-btn--ghost" type="button" id="project-cancel" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">All projects</h2>
+              <p class="card__text" id="projects-count">—</p>
+            </div>
+          </div>
+          <div class="list" id="projects-list">
+            <p class="skeleton">Loading projects…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Services ================= -->
+      <section class="panel" data-panel="services" aria-label="Services" hidden>
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title" id="service-form-title">Add a service</h2>
+              <p class="card__text">Published services appear in the homepage "What we do" grid.</p>
+            </div>
+            <button class="a-btn a-btn--ghost a-btn--sm" type="button" id="service-new">New service</button>
+          </div>
+
+          <form class="form-grid" id="service-form" novalidate>
+            <input type="hidden" id="sv-id">
+            <div class="grid-2">
+              <div class="admin-field">
+                <label for="sv-title">Service name</label>
+                <input id="sv-title" type="text" required maxlength="70" placeholder="Website Development">
+                <p class="error" data-error-for="sv-title" hidden></p>
+              </div>
+              <div class="admin-field">
+                <label for="sv-slug">Anchor slug</label>
+                <input id="sv-slug" type="text" maxlength="60" placeholder="website-development" spellcheck="false">
+                <p class="hint">Used for the "Learn more" link.</p>
+                <p class="error" data-error-for="sv-slug" hidden></p>
+              </div>
+            </div>
+
+            <div class="admin-field">
+              <label for="sv-description">Description</label>
+              <textarea id="sv-description" rows="4" maxlength="400" placeholder="What this service includes, in one or two sentences."></textarea>
+            </div>
+
+            <div class="grid-3">
+              <div class="admin-field">
+                <label for="sv-icon">Icon</label>
+                <select id="sv-icon">
+                  <option value="code">Code</option>
+                  <option value="cart">Cart</option>
+                  <option value="layout">Layout</option>
+                  <option value="refresh">Refresh</option>
+                  <option value="gauge">Speed gauge</option>
+                  <option value="search">Search</option>
+                  <option value="wrench">Wrench</option>
+                  <option value="pen">Pen</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="sv-status">Visibility</label>
+                <select id="sv-status">
+                  <option value="draft">Draft (hidden)</option>
+                  <option value="published">Published</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="sv-sort">Sort order</label>
+                <input id="sv-sort" type="number" value="0" step="1" min="0">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="a-btn a-btn--primary" type="submit" id="service-save">Save service</button>
+              <button class="a-btn a-btn--ghost" type="button" id="service-cancel" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">All services</h2>
+              <p class="card__text" id="services-count">—</p>
+            </div>
+          </div>
+          <div class="list" id="services-list">
+            <p class="skeleton">Loading services…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Content ================= -->
+      <section class="panel" data-panel="content" aria-label="Website content" hidden>
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">Homepage and brand copy</h2>
+              <p class="card__text">This text appears on the public site as soon as you save.</p>
+            </div>
+          </div>
+
+          <form class="form-grid" id="content-form" novalidate>
+            <div class="admin-field">
+              <label for="ct-hero-headline">Homepage headline</label>
+              <textarea id="ct-hero-headline" rows="3" placeholder="We Build&#10;Digital Experiences&#10;That Matter."></textarea>
+              <p class="hint">One line per row. The middle line is shown in the accent colour.</p>
+            </div>
+
+            <div class="admin-field">
+              <label for="ct-hero-description">Hero description</label>
+              <textarea id="ct-hero-description" rows="3" maxlength="320"></textarea>
+            </div>
+
+            <div class="grid-2">
+              <div class="admin-field">
+                <label for="ct-tagline">Tagline</label>
+                <input id="ct-tagline" type="text" maxlength="80" placeholder="Young Minds. Big Digital Ideas.">
+              </div>
+              <div class="admin-field">
+                <label for="ct-hero-image-url">Hero image URL</label>
+                <input id="ct-hero-image-url" type="url" placeholder="https://… or upload below">
+              </div>
+            </div>
+
+            <div class="admin-field">
+              <span class="label">Upload hero image</span>
+              <div class="image-field">
+                <div class="image-field__preview" id="ct-image-preview">No image</div>
+                <div class="image-field__body">
+                  <input id="ct-hero-file" type="file" accept="image/png,image/jpeg,image/webp">
+                  <p class="upload-status" id="ct-upload-status" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="admin-field">
+                <label for="ct-about-heading">About heading</label>
+                <input id="ct-about-heading" type="text" maxlength="140">
+              </div>
+              <div class="admin-field">
+                <label for="ct-about-text">About text</label>
+                <textarea id="ct-about-text" rows="3" maxlength="400"></textarea>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="admin-field">
+                <label for="ct-cta-primary-label">Main button label</label>
+                <input id="ct-cta-primary-label" type="text" maxlength="40" placeholder="Start a project">
+              </div>
+              <div class="admin-field">
+                <label for="ct-cta-primary-url">Main button link</label>
+                <input id="ct-cta-primary-url" type="text" maxlength="120" placeholder="contact.html">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="admin-field">
+                <label for="ct-cta-secondary-label">Secondary button label</label>
+                <input id="ct-cta-secondary-label" type="text" maxlength="40" placeholder="Explore our work">
+              </div>
+              <div class="admin-field">
+                <label for="ct-cta-secondary-url">Secondary button link</label>
+                <input id="ct-cta-secondary-url" type="text" maxlength="120" placeholder="work.html">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="a-btn a-btn--primary" type="submit" id="content-save">Save content</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= Testimonials ================= -->
+      <section class="panel" data-panel="testimonials" aria-label="Testimonials" hidden>
+        <div class="notice notice--warn">
+          <strong>Only add real quotes.</strong>
+          <span>Ask the client for permission first. The site does not invent testimonials.</span>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title" id="testimonial-form-title">Add a testimonial</h2>
+              <p class="card__text">Published quotes appear in the homepage testimonial section.</p>
+            </div>
+            <button class="a-btn a-btn--ghost a-btn--sm" type="button" id="testimonial-new">New testimonial</button>
+          </div>
+
+          <form class="form-grid" id="testimonial-form" novalidate>
+            <input type="hidden" id="tm-id">
+            <div class="grid-2">
+              <div class="admin-field">
+                <label for="tm-name">Client name</label>
+                <input id="tm-name" type="text" required maxlength="80">
+                <p class="error" data-error-for="tm-name" hidden></p>
+              </div>
+              <div class="admin-field">
+                <label for="tm-role">Role or company (optional)</label>
+                <input id="tm-role" type="text" maxlength="80" placeholder="Founder, Kova Coffee">
+              </div>
+            </div>
+
+            <div class="admin-field">
+              <label for="tm-quote">Quote</label>
+              <textarea id="tm-quote" rows="4" required maxlength="600"></textarea>
+              <p class="error" data-error-for="tm-quote" hidden></p>
+            </div>
+
+            <div class="grid-3">
+              <div class="admin-field">
+                <label for="tm-status">Visibility</label>
+                <select id="tm-status">
+                  <option value="draft">Draft (hidden)</option>
+                  <option value="published">Published</option>
+                </select>
+              </div>
+              <div class="admin-field">
+                <label for="tm-sort">Sort order</label>
+                <input id="tm-sort" type="number" value="0" step="1" min="0">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="a-btn a-btn--primary" type="submit" id="testimonial-save">Save testimonial</button>
+              <button class="a-btn a-btn--ghost" type="button" id="testimonial-cancel" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">All testimonials</h2>
+              <p class="card__text" id="testimonials-count">—</p>
+            </div>
+          </div>
+          <div class="list" id="testimonials-list">
+            <p class="skeleton">Loading testimonials…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Enquiries ================= -->
+      <section class="panel" data-panel="enquiries" aria-label="Enquiries" hidden>
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">Contact form enquiries</h2>
+              <p class="card__text" id="enquiries-count">—</p>
+            </div>
+            <div class="topbar__actions">
+              <select id="enquiry-filter" aria-label="Filter enquiries by status">
+                <option value="all">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="contacted">Contacted</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </div>
+          <div class="list" id="enquiries-list">
+            <p class="skeleton">Loading enquiries…</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SEO ================= -->
+      <section class="panel" data-panel="seo" aria-label="SEO and social settings" hidden>
+        <div class="card">
+          <div class="card__head">
+            <div>
+              <h2 class="card__title">Search and social</h2>
+              <p class="card__text">Default metadata, social links and contact details used across the site.</p>
+            </div>
+          </div>
+
+          <form class="form-grid" id="seo-form" novalidate>
+            <div class="admin-field">
+              <label for="seo-title">SEO title</label>
+              <input id="seo-title" type="text" maxlength="70">
+              <p class="hint" id="seo-title-count">0 / 70</p>
+            </div>
+
+            <div class="admin-field">
+              <label for="seo-description">SEO description</label>
+              <textarea id="seo-description" rows="3" maxlength="180"></textarea>
+              <p class="hint" id="seo-description-count">0 / 180</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="admin-field">
+                <span class="label">Favicon</span>
+                <div class="image-field">
+                  <div class="image-field__preview" id="seo-favicon-preview">No icon</div>
+                  <div class="image-field__body">
+                    <input id="seo-favicon-file" type="file" accept="image/png,image/x-icon,image/svg+xml">
+                    <input id="seo-favicon-url" type="text" placeholder="assets/icons/favicon.png">
+                    <p class="upload-status" id="seo-favicon-status" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="admin-field">
+                <span class="label">Social share image</span>
+                <div class="image-field">
+                  <div class="image-field__preview" id="seo-og-preview">No image</div>
+                  <div class="image-field__body">
+                    <input id="seo-og-file" type="file" accept="image/png,image/jpeg,image/webp">
+                    <input id="seo-og-url" type="text" placeholder="assets/images/og-cover.png">
+                    <p class="upload-status" id="seo-og-status" aria-live="polite"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="admin-field">
+                <label for="seo-email">Contact email</label>
+                <input id="seo-email" type="email" maxlength="120">
+                <p class="error" data-error-for="seo-email" hidden></p>
+              </div>
+              <div class="admin-field">
+                <label for="seo-whatsapp">WhatsApp number</label>
+                <input id="seo-whatsapp" type="tel" maxlength="20" placeholder="919876543210">
+                <p class="hint">Digits only, with the country code. Leave empty to hide the link.</p>
+              </div>
+            </div>
+
+            <div class="admin-field">
+              <label for="seo-instagram">Instagram URL</label>
+              <input id="seo-instagram" type="url" maxlength="160" placeholder="https://www.instagram.com/…">
+              <p class="error" data-error-for="seo-instagram" hidden></p>
+            </div>
+
+            <div class="form-actions">
+              <button class="a-btn a-btn--primary" type="submit" id="seo-save">Save settings</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="ph-title">
+  <title id="ph-title">TEENZDEV project preview placeholder</title>
+  <defs>
+    <linearGradient id="ph-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12141b"/>
+      <stop offset="1" stop-color="#0b0c10"/>
+    </linearGradient>
+    <linearGradient id="ph-glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b83ff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#9b83ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#ph-bg)"/>
+  <circle cx="600" cy="430" r="290" fill="url(#ph-glow)"/>
+  <g stroke="#262630" fill="none" stroke-width="2">
+    <circle cx="600" cy="430" r="210"/>
+    <circle cx="600" cy="430" r="140" stroke-dasharray="4 10"/>
+  </g>
+  <g transform="translate(600 430)" fill="none" stroke="#f5f5f7" stroke-width="3" opacity=".85">
+    <rect x="-190" y="-130" width="380" height="260" rx="12"/>
+    <path d="M-190-70h380M-110-130v260" stroke-opacity=".55"/>
+    <rect x="-80" y="-40" width="230" height="18" rx="9" fill="#9b83ff" stroke="none"/>
+    <rect x="-80" y="0" width="170" height="12" rx="6" fill="#3a3a48" stroke="none"/>
+    <rect x="-80" y="28" width="200" height="12" rx="6" fill="#3a3a48" stroke="none"/>
+    <rect x="-80" y="66" width="96" height="26" rx="13" fill="#f5f5f7" stroke="none" opacity=".9"/>
+  </g>
+  <text x="600" y="700" fill="#a1a1aa" font-family="Inter, system-ui, sans-serif" font-size="26" letter-spacing="8" text-anchor="middle">PROJECT PREVIEW</text>
+</svg>

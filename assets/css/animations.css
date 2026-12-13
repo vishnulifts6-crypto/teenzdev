@@ -1,0 +1,186 @@
+/* ==========================================================================
+   TEENZDEV — Animation layer
+   ========================================================================== */
+
+/* Initial states (only when JavaScript is available) --------------------- */
+.js [data-reveal] {
+  opacity: 0;
+}
+
+.js .hero__line > span {
+  transform: translateY(110%);
+}
+
+.js [data-reveal-img] img {
+  clip-path: inset(0 0 100% 0);
+}
+
+.js .page-enter {
+  opacity: 0;
+}
+
+/* If GSAP fails to load, show everything ---------------------------------- */
+.no-gsap [data-reveal],
+.no-js [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.no-gsap .hero__line > span,
+.no-js .hero__line > span {
+  transform: none !important;
+}
+
+.no-gsap [data-reveal-img] img,
+.no-js [data-reveal-img] img {
+  clip-path: none !important;
+}
+
+.no-gsap .page-enter,
+.no-js .page-enter {
+  opacity: 1 !important;
+}
+
+/* Keyframes --------------------------------------------------------------- */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: 50% 0;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: 50% 100%;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Small ambient motion ---------------------------------------------------- */
+.hero__orbit-core {
+  transform-origin: center;
+}
+
+.orbit-dot {
+  animation: soft-pulse 5s ease-in-out infinite;
+}
+
+.orbit-dot:nth-child(2) {
+  animation-delay: -1.4s;
+}
+
+.orbit-dot:nth-child(3) {
+  animation-delay: -2.8s;
+}
+
+/* Nav entrance (CSS fallback before GSAP takes over) ---------------------- */
+.js .site-header {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.no-gsap .site-header,
+.no-js .site-header {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hover polish ------------------------------------------------------------ */
+@media (hover: hover) and (pointer: fine) {
+  .project-card__media {
+    transition: border-color 0.4s var(--ease);
+  }
+
+  .project-card:hover .project-card__media {
+    border-color: #34343f;
+  }
+
+  .value,
+  .panel {
+    transition: background-color 0.4s var(--ease);
+  }
+}
+
+/* Reduced motion ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js [data-reveal],
+  .js .page-enter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .js .hero__line > span {
+    transform: none !important;
+  }
+
+  .js [data-reveal-img] img {
+    clip-path: none !important;
+  }
+
+  .marquee__track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .hero__orbit-ring,
+  .hero__orbit-core,
+  .orbit-dot,
+  .scroll-cue__track::after {
+    animation: none !important;
+  }
+}

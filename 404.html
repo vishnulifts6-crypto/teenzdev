@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+
+  <title>Page Not Found — TEENZDEV</title>
+  <meta name="description" content="This page could not be found. Explore TEENZDEV services, work and contact details instead.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0B0C10">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.png" type="image/png" sizes="64x64">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/site-data.js"></script>
+  <script defer src="assets/js/navigation.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script>
+    try {
+      if (localStorage.getItem("teenzdev-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="TEENZDEV — home">
+        <img class="brand__logo brand__logo--on-dark" src="assets/images/teenzdev-logo-horizontal.png" alt="TEENZDEV" width="640" height="117" decoding="async">
+        <img class="brand__logo brand__logo--on-light" src="assets/images/teenzdev-logo-horizontal-dark.png" alt="" aria-hidden="true" width="640" height="117" decoding="async">
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="index.html">Home</a>
+        <a class="nav__link" href="about.html">About</a>
+        <a class="nav__link" href="services.html">Services</a>
+        <a class="nav__link" href="consult.html">Consulting</a>
+        <a class="nav__link" href="work.html">Work</a>
+        <a class="nav__link" href="contact.html">Contact</a>
+      </nav>
+      <a class="btn btn--primary btn--sm nav__cta" href="contact.html">Start a project</a>
+
+            <button class="theme-toggle" type="button" aria-label="Switch to day mode" aria-pressed="false" data-theme-toggle title="Switch to day mode">
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke-linejoin="round"/></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke-linecap="round"/></svg>
+      </button>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile">
+      <ul class="mobile-menu__list">
+        <li><a class="mobile-menu__link" href="index.html"><span>01</span>Home</a></li>
+        <li><a class="mobile-menu__link" href="about.html"><span>02</span>About</a></li>
+        <li><a class="mobile-menu__link" href="services.html"><span>03</span>Services</a></li>
+        <li><a class="mobile-menu__link" href="work.html"><span>04</span>Work</a></li>
+        <li><a class="mobile-menu__link" href="contact.html"><span>05</span>Contact</a></li>
+              <li><a class="mobile-menu__link" href="consult.html"><span>06</span>Consulting</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main" class="error-page">
+    <div class="container error-page__inner">
+      <p class="error-page__code">404</p>
+      <p class="eyebrow">Page not found</p>
+      <h1 class="display">This page took a different path.</h1>
+      <p class="lede">The link may be old, or the address may have a typo. These pages are still here:</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="index.html">Back to home</a>
+        <a class="btn btn--ghost" href="work.html">View the work</a>
+        <a class="btn btn--ghost" href="contact.html">Contact the studio</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom" style="border-top:0; padding-bottom:2rem;">
+        <p><span>© <span data-year>2026</span> TEENZDEV. All rights reserved.</span></p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="assets/js/theme.js"></script>
+</body>
+</html>

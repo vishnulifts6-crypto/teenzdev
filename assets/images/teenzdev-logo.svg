@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180" fill="none">
+<title>TEENZDEV logo mark</title>
+<rect width="180" height="180" rx="44" fill="#0B0C10"/>
+<rect x="1" y="1" width="178" height="178" rx="43" stroke="#262630" stroke-width="2"/>
+<path d="M50 60H130" stroke="#F5F5F7" stroke-width="10" stroke-linecap="round"/>
+<path d="M90 60V126" stroke="#9B83FF" stroke-width="10" stroke-linecap="round"/>
+<circle cx="130" cy="60" r="7" fill="#9B83FF"/>
+<path d="M58 126H90" stroke="#262630" stroke-width="10" stroke-linecap="round"/>
+</svg>

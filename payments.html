@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <script>
+    try {
+      if (localStorage.getItem("teenzdev-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (error) {}
+  </script>
+
+  <title>Payments — TEENZDEV</title>
+  <meta name="description" content="Pay a TEENZDEV project deposit or invoice with Razorpay or Stripe. Secure payment links only.">
+  <link rel="canonical" href="https://www.teenzdev.com/payments.html">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0B0C10">
+
+  <meta property="og:site_name" content="TEENZDEV">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Payments — TEENZDEV">
+  <meta property="og:description" content="Pay a TEENZDEV project deposit or invoice with Razorpay or Stripe.">
+  <meta property="og:url" content="https://www.teenzdev.com/payments.html">
+
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/site-data.js"></script>
+  <script defer src="assets/js/navigation.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/theme.js"></script>
+  <script defer src="assets/js/payments.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="TEENZDEV — home">
+        <img class="brand__logo brand__logo--on-dark" src="assets/images/teenzdev-logo-horizontal.png" alt="TEENZDEV" width="640" height="117" decoding="async">
+        <img class="brand__logo brand__logo--on-light" src="assets/images/teenzdev-logo-horizontal-dark.png" alt="" aria-hidden="true" width="640" height="117" decoding="async">
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="index.html">Home</a>
+        <a class="nav__link" href="about.html">About</a>
+        <a class="nav__link" href="services.html">Services</a>
+        <a class="nav__link" href="consult.html">Consulting</a>
+        <a class="nav__link" href="work.html">Work</a>
+        <a class="nav__link" href="contact.html">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Switch to day mode" aria-pressed="false" data-theme-toggle title="Switch to day mode">
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke-linejoin="round"/></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke-linecap="round"/></svg>
+      </button>
+
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile">
+      <ul class="mobile-menu__list">
+        <li><a class="mobile-menu__link" href="index.html"><span>01</span>Home</a></li>
+        <li><a class="mobile-menu__link" href="about.html"><span>02</span>About</a></li>
+        <li><a class="mobile-menu__link" href="services.html"><span>03</span>Services</a></li>
+        <li><a class="mobile-menu__link" href="consult.html"><span>04</span>Consulting</a></li>
+        <li><a class="mobile-menu__link" href="work.html"><span>05</span>Work</a></li>
+        <li><a class="mobile-menu__link" href="contact.html"><span>06</span>Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn--primary btn--block" href="contact.html">Start a project</a>
+      <div class="mobile-menu__meta">
+        <a href="mailto:hello@teenzdev.com" data-email data-email-text>hello@teenzdev.com</a>
+        <a href="https://www.instagram.com/teenzdev" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="page-enter">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="page-hero__bg" aria-hidden="true"></div>
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li aria-current="page">Payments</li>
+          </ol>
+        </nav>
+        <div class="page-hero__row">
+          <div class="page-hero__inner">
+            <p class="eyebrow">Payments</p>
+            <h1 class="page-hero__title" id="page-title">Pay a deposit<br>or an <em>invoice.</em></h1>
+            <p class="lede">
+              Pay through the secure link TEENZDEV sent you. Razorpay covers UPI, cards and
+              netbanking in India. Stripe covers international cards.
+            </p>
+          </div>
+          <p class="page-hero__meta">Secure hosted checkout</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="methods-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="methods-title">Payment methods</h2>
+        <div class="payments-grid">
+          <article class="payment-card">
+            <p class="eyebrow">India</p>
+            <h3 class="payment-card__title">Razorpay</h3>
+            <p class="payment-card__text">
+              UPI, debit and credit cards, netbanking and wallets. The payment page opens on
+              Razorpay's secure site.
+            </p>
+            <a class="btn btn--primary" data-payment="razorpay" href="#" hidden>
+              Pay with Razorpay
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <p class="payment-card__note" data-payment-note="razorpay" role="status">
+              Razorpay is not set up yet. Add the payment link in the site config.
+            </p>
+          </article>
+
+          <article class="payment-card">
+            <p class="eyebrow">International</p>
+            <h3 class="payment-card__title">Stripe</h3>
+            <p class="payment-card__text">
+              Cards from clients outside India. The payment page opens on Stripe's secure
+              site in your local currency.
+            </p>
+            <a class="btn btn--primary" data-payment="stripe" href="#" hidden>
+              Pay with Stripe
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <p class="payment-card__note" data-payment-note="stripe" role="status">
+              Stripe is not set up yet. Add the payment link in the site config.
+            </p>
+          </article>
+        </div>
+
+        <div class="payment-help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></svg>
+          <p>
+            Only pay through a link you received from TEENZDEV. We never ask for card details
+            by email, chat or phone. Need an invoice or a payment link? Ask the team at
+            <a href="mailto:hello@teenzdev.com" data-email data-email-text>hello@teenzdev.com</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="TEENZDEV — home">
+        <img class="brand__logo brand__logo--on-dark" src="assets/images/teenzdev-logo-horizontal.png" alt="TEENZDEV" width="640" height="117" decoding="async">
+        <img class="brand__logo brand__logo--on-light" src="assets/images/teenzdev-logo-horizontal-dark.png" alt="" aria-hidden="true" width="640" height="117" decoding="async">
+      </a>
+          <p class="footer-brand__tag">Young Minds. Big Digital Ideas.</p>
+          <p class="small">An independent web development studio building modern websites and digital experiences.</p>
+          <div class="footer-socials">
+            <a class="footer-social" href="https://www.instagram.com/teenzdev" target="_blank" rel="noopener noreferrer" aria-label="TEENZDEV on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="footer-social" href="mailto:hello@teenzdev.com" data-email aria-label="Email TEENZDEV">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="footer-social" href="https://wa.me/" data-whatsapp target="_blank" rel="noopener noreferrer" aria-label="TEENZDEV on WhatsApp" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.9 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z" stroke-linejoin="round"/><path d="M9 8.5c.4-.1.7 0 .9.4l.7 1.4c.1.3 0 .5-.2.7l-.5.5c.5 1 1.3 1.8 2.3 2.3l.5-.5c.2-.2.4-.3.7-.2l1.4.7c.4.2.5.5.4.9-.2.8-1 1.4-1.8 1.4-2.9-.4-5-2.5-5.4-5.4 0-.8.5-1.6 1.3-1.8Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Footer navigation">
+          <h2 class="footer-col__title">Explore</h2>
+          <ul>
+            <li><a class="footer-link" href="index.html">Home</a></li>
+            <li><a class="footer-link" href="about.html">About</a></li>
+            <li><a class="footer-link" href="services.html">Services</a></li>
+            <li><a class="footer-link" href="work.html">Work</a></li>
+            <li><a class="footer-link" href="contact.html">Contact</a></li>
+            <li><a class="footer-link" href="consult.html">Consulting</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Footer services">
+          <h2 class="footer-col__title">Services</h2>
+          <ul>
+            <li><a class="footer-link" href="services.html#website-development">Website development</a></li>
+            <li><a class="footer-link" href="services.html#ecommerce-development">E-commerce</a></li>
+            <li><a class="footer-link" href="services.html#storytelling-websites">Storytelling websites</a></li>
+            <li><a class="footer-link" href="services.html#scroll-websites">Scroll websites</a></li>
+            <li><a class="footer-link" href="services.html#website-redesign">Redesign</a></li>
+            <li><a class="footer-link" href="services.html#performance-optimization">Performance</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Contact</h2>
+          <ul>
+            <li><a class="footer-link" href="mailto:hello@teenzdev.com" data-email data-email-text>hello@teenzdev.com</a></li>
+            <li><a class="footer-link" href="https://wa.me/" data-whatsapp target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a></li>
+            <li><a class="footer-link" href="https://www.instagram.com/teenzdev" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="footer-link" href="contact.html">Project enquiries</a></li>
+            <li><a class="footer-link" href="payments.html">Payments</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">TEENZDEV</div>
+
+      <div class="site-footer__bottom">
+        <p>
+          <span>© <span data-year>2026</span> TEENZDEV. All rights reserved.</span>
+          <span>Young Minds. Big Digital Ideas.</span>
+        </p>
+        <a class="back-to-top" href="#top">
+          Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

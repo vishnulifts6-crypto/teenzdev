@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+
+  <title>Kova Coffee Roasters — Concept Project | TEENZDEV</title>
+  <meta name="description" content="Kova Coffee Roasters is a TEENZDEV concept project: a warm, editorial website for a small-batch coffee roaster. See the design approach and build notes.">
+  <link rel="canonical" href="https://www.teenzdev.com/project-details.html">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0B0C10">
+
+  <meta property="og:site_name" content="TEENZDEV">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kova Coffee Roasters — Concept Project | TEENZDEV">
+  <meta property="og:description" content="A warm, editorial website concept for a small-batch coffee roaster.">
+  <meta property="og:url" content="https://www.teenzdev.com/project-details.html">
+  <meta property="og:image" content="https://www.teenzdev.com/assets/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TEENZDEV concept project preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kova Coffee Roasters — Concept Project | TEENZDEV">
+  <meta name="twitter:description" content="A warm, editorial website concept for a small-batch coffee roaster.">
+  <meta name="twitter:image" content="https://www.teenzdev.com/assets/images/og-cover.png">
+
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/site-data.js"></script>
+  <script defer src="assets/js/navigation.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/projects.js"></script>
+  <script defer src="assets/js/animations.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": "https://www.teenzdev.com/project-details.html#project",
+        "name": "Kova Coffee Roasters",
+        "url": "https://www.teenzdev.com/project-details.html?project=kova-coffee",
+        "description": "A concept website for a small-batch coffee roaster, designed and built by TEENZDEV.",
+        "genre": "Restaurant website",
+        "creator": { "@id": "https://www.teenzdev.com/#organization" },
+        "image": "https://www.teenzdev.com/assets/images/projects/kova-coffee.svg",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.teenzdev.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://www.teenzdev.com/work.html" },
+          { "@type": "ListItem", "position": 3, "name": "Kova Coffee Roasters", "item": "https://www.teenzdev.com/project-details.html?project=kova-coffee" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    try {
+      if (localStorage.getItem("teenzdev-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="TEENZDEV — home">
+        <img class="brand__logo brand__logo--on-dark" src="assets/images/teenzdev-logo-horizontal.png" alt="TEENZDEV" width="640" height="117" decoding="async">
+        <img class="brand__logo brand__logo--on-light" src="assets/images/teenzdev-logo-horizontal-dark.png" alt="" aria-hidden="true" width="640" height="117" decoding="async">
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="index.html">Home</a>
+        <a class="nav__link" href="about.html">About</a>
+        <a class="nav__link" href="services.html">Services</a>
+        <a class="nav__link" href="consult.html">Consulting</a>
+        <a class="nav__link" href="work.html" aria-current="page">Work</a>
+        <a class="nav__link" href="contact.html">Contact</a>
+      </nav>
+      <a class="btn btn--primary btn--sm nav__cta" href="contact.html">
+        Start a project
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+
+            <button class="theme-toggle" type="button" aria-label="Switch to day mode" aria-pressed="false" data-theme-toggle title="Switch to day mode">
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke-linejoin="round"/></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke-linecap="round"/></svg>
+      </button>
+<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile">
+      <ul class="mobile-menu__list">
+        <li><a class="mobile-menu__link" href="index.html"><span>01</span>Home</a></li>
+        <li><a class="mobile-menu__link" href="about.html"><span>02</span>About</a></li>
+        <li><a class="mobile-menu__link" href="services.html"><span>03</span>Services</a></li>
+        <li><a class="mobile-menu__link" href="work.html" aria-current="page"><span>04</span>Work</a></li>
+        <li><a class="mobile-menu__link" href="contact.html"><span>05</span>Contact</a></li>
+              <li><a class="mobile-menu__link" href="consult.html"><span>06</span>Consulting</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn--primary btn--block" href="contact.html">Start a project</a>
+      <div class="mobile-menu__meta">
+        <a href="mailto:hello@teenzdev.com" data-email data-email-text>hello@teenzdev.com</a>
+        <a href="https://www.instagram.com/teenzdev" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="page-enter" data-project-detail>
+    <section class="project-hero" aria-labelledby="project-title">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li aria-current="page" data-project-crumb>Kova Coffee Roasters</li>
+          </ol>
+        </nav>
+
+        <p class="eyebrow">Concept project</p>
+        <h1 class="project-hero__title" id="project-title" data-project-title>Kova Coffee Roasters</h1>
+        <p class="project-hero__sub" data-project-summary>
+          A warm, editorial website for a small-batch coffee roaster, built around the ritual
+          of a slow morning.
+        </p>
+
+        <div class="demo-banner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></svg>
+          <p><strong>Demo status:</strong> this is a TEENZDEV concept project, not paid client work. It shows our design and build approach.</p>
+        </div>
+
+        <figure class="project-hero__media" data-reveal-img>
+          <img src="assets/images/projects/kova-coffee.svg" alt="Kova Coffee Roasters concept website homepage on a desktop screen" width="1200" height="900" data-project-hero fetchpriority="high" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Project facts">
+      <div class="container">
+        <dl class="project-facts">
+          <div class="project-fact">
+            <dt>Category</dt>
+            <dd data-project-category>Restaurant Websites</dd>
+          </div>
+          <div class="project-fact">
+            <dt>Client</dt>
+            <dd>None — concept</dd>
+          </div>
+          <div class="project-fact">
+            <dt>Year</dt>
+            <dd data-project-year>2026</dd>
+          </div>
+          <div class="project-fact">
+            <dt>Status</dt>
+            <dd><span class="status-demo" data-project-status>Concept project</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="overview-title">
+      <div class="container project-body">
+        <div class="project-content">
+          <div class="project-section" data-reveal>
+            <h2 class="project-section__title" id="overview-title">Project overview</h2>
+            <div data-project-overview>
+              <p>Kova needed a site that felt like the room it serves: quiet, warm and carefully arranged. The homepage opens on a large type-led hero, then moves into the current menu and the origin story without a single distracting element.</p>
+              <p>The layout gives each section room to breathe, so the coffee menu stays readable on a phone in one hand while the brand story holds attention on a larger screen.</p>
+            </div>
+          </div>
+
+          <div class="project-section" data-reveal>
+            <h2 class="project-section__title">Design approach</h2>
+            <p data-project-design>An earthy palette, a generous editorial grid and one restrained accent colour carry the brand. Menu items use simple rows with clear prices, so the page never feels like a PDF.</p>
+          </div>
+
+          <div class="project-section" data-reveal>
+            <h2 class="project-section__title">Development process</h2>
+            <p data-project-development>Built as semantic HTML and modern CSS, with a small amount of JavaScript for the menu toggle. Images are compressed and lazy-loaded, and the whole site ships as static files.</p>
+          </div>
+
+          <div class="project-section" aria-labelledby="gallery-title" data-reveal>
+            <h2 class="project-section__title" id="gallery-title">Gallery</h2>
+            <div class="gallery" data-project-gallery>
+              <figure class="gallery__item gallery__item--wide">
+                <img src="assets/images/projects/kova-coffee.svg" alt="Kova Coffee Roasters homepage design" width="1200" height="900" loading="lazy" decoding="async">
+              </figure>
+              <figure class="gallery__item gallery__item--tall">
+                <img src="assets/images/projects/kova-coffee-mobile.svg" alt="Kova Coffee Roasters mobile layout" width="480" height="900" loading="lazy" decoding="async">
+              </figure>
+              <figure class="gallery__item">
+                <img src="assets/images/projects/kova-coffee-detail-1.svg" alt="Kova Coffee Roasters typography and colour system" width="900" height="640" loading="lazy" decoding="async">
+              </figure>
+            </div>
+          </div>
+
+          <div class="project-next">
+            <div>
+              <p class="project-next__label">Next project</p>
+              <a href="project-details.html?project=arcform" data-project-next>
+                <div>
+                  <span class="small" data-project-next-category>Business Websites</span>
+                  <p class="project-next__title" data-project-next-title>Arcform Architecture</p>
+                </div>
+                <span class="project-next__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </a>
+            </div>
+            <a class="link-arrow" href="work.html">
+              All projects
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="project-aside">
+          <div class="project-aside__box">
+            <h2 class="project-aside__title">Project details</h2>
+            <dl class="project-facts" style="grid-template-columns:1fr; border:0; gap:0;">
+              <div class="project-fact" style="border-top:1px solid var(--border); padding-block:.875rem;">
+                <dt>Category</dt>
+                <dd data-project-category>Restaurant Websites</dd>
+              </div>
+              <div class="project-fact" style="border-top:1px solid var(--border); padding-block:.875rem;">
+                <dt>Year</dt>
+                <dd data-project-year>2026</dd>
+              </div>
+              <div class="project-fact" style="border-top:1px solid var(--border); padding-block:.875rem;">
+                <dt>Status</dt>
+                <dd><span class="status-demo" data-project-status>Concept project</span></dd>
+              </div>
+            </dl>
+            <div>
+              <h2 class="project-aside__title" style="margin-bottom:.625rem;">Services used</h2>
+              <ul class="tech-list" data-project-services>
+                <li class="tech-chip">Website Development</li>
+                <li class="tech-chip">Web Development</li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="project-aside__title" style="margin-bottom:.625rem;">Built with</h2>
+              <ul class="tech-list" data-project-tech>
+                <li class="tech-chip">HTML5</li>
+                <li class="tech-chip">CSS3</li>
+                <li class="tech-chip">Vanilla JavaScript</li>
+                <li class="tech-chip">GSAP</li>
+              </ul>
+            </div>
+            <p class="small">Live website: not available. This concept was built as a design study, so there is no public URL to visit.</p>
+            <a class="btn btn--primary btn--block btn--sm" href="contact.html">Start a similar project</a>
+          </div>
+
+          <div class="project-note">
+            <strong>About this page</strong>
+            Each project card on the Work page opens this reusable template. All content here
+            is a clearly marked concept until real projects are supplied by the studio.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta" data-reveal>
+          <div class="cta__inner">
+            <p class="eyebrow">Your project next</p>
+            <h2 class="cta__title" id="cta-title">Want this level of detail<br><em>for your brand?</em></h2>
+            <p class="cta__text">Tell us about your business. We will suggest a direction and a clear scope for your site.</p>
+            <div class="cta__actions">
+              <a class="btn btn--primary" href="contact.html">
+                Start your project
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="work.html">Browse concepts</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="TEENZDEV — home">
+        <img class="brand__logo brand__logo--on-dark" src="assets/images/teenzdev-logo-horizontal.png" alt="TEENZDEV" width="640" height="117" decoding="async">
+        <img class="brand__logo brand__logo--on-light" src="assets/images/teenzdev-logo-horizontal-dark.png" alt="" aria-hidden="true" width="640" height="117" decoding="async">
+      </a>
+          <p class="footer-brand__tag">Young Minds. Big Digital Ideas.</p>
+          <p class="small">An independent web development studio building modern websites and digital experiences.</p>
+          <div class="footer-socials">
+            <a class="footer-social" href="https://www.instagram.com/teenzdev" target="_blank" rel="noopener noreferrer" aria-label="TEENZDEV on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="footer-social" href="mailto:hello@teenzdev.com" data-email aria-label="Email TEENZDEV">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="footer-social" href="https://wa.me/" data-whatsapp target="_blank" rel="noopener noreferrer" aria-label="TEENZDEV on WhatsApp" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.9 7L4 20l1.5-4A8 8 0 1 1 20 11.6Z" stroke-linejoin="round"/><path d="M9 8.5c.4-.1.7 0 .9.4l.7 1.4c.1.3 0 .5-.2.7l-.5.5c.5 1 1.3 1.8 2.3 2.3l.5-.5c.2-.2.4-.3.7-.2l1.4.7c.4.2.5.5.4.9-.2.8-1 1.4-1.8 1.4-2.9-.4-5-2.5-5.4-5.4 0-.8.5-1.6 1.3-1.8Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Footer navigation">
+          <h2 class="footer-col__title">Explore</h2>
+          <ul>
+            <li><a class="footer-link" href="index.html">Home</a></li>
+            <li><a class="footer-link" href="about.html">About</a></li>
+            <li><a class="footer-link" href="services.html">Services</a></li>
+            <li><a class="footer-link" href="work.html">Work</a></li>
+            <li><a class="footer-link" href="contact.html">Contact</a></li>
+            <li><a class="footer-link" href="consult.html">Consulting</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="Footer services">
+          <h2 class="footer-col__title">Services</h2>
+          <ul>
+            <li><a class="footer-link" href="services.html#website-development">Website development</a></li>
+            <li><a class="footer-link" href="services.html#ecommerce-development">E-commerce</a></li>
+            <li><a class="footer-link" href="services.html#storytelling-websites">Storytelling websites</a></li>
+            <li><a class="footer-link" href="services.html#scroll-websites">Scroll websites</a></li>
+            <li><a class="footer-link" href="services.html#website-redesign">Redesign</a></li>
+            <li><a class="footer-link" href="services.html#performance-optimization">Performance</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Contact</h2>
+          <ul>
+            <li><a class="footer-link" href="mailto:hello@teenzdev.com" data-email data-email-text>hello@teenzdev.com</a></li>
+            <li><a class="footer-link" href="https://wa.me/" data-whatsapp target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a></li>
+            <li><a class="footer-link" href="https://www.instagram.com/teenzdev" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a class="footer-link" href="contact.html">Project enquiries</a></li>
+            <li><a class="footer-link" href="payments.html">Payments</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">TEENZDEV</div>
+
+      <div class="site-footer__bottom">
+        <p>
+          <span>© <span data-year>2026</span> TEENZDEV. All rights reserved.</span>
+          <span>Young Minds. Big Digital Ideas.</span>
+        </p>
+        <a class="back-to-top" href="#top">
+          Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="assets/js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# TEENZDEV — robots.txt
+# Public pages are open to search engines. Assets are not blocked.
+# The admin panel is private and must never be indexed.
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+Disallow: /admin-login.html
+Disallow: /admin-dashboard.html
+
+# Sitemap
+Sitemap: https://www.teenzdev.com/sitemap.xml
