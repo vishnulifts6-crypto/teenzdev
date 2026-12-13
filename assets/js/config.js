@@ -18,8 +18,8 @@ window.TEENZDEV = {
   siteUrl: "https://www.teenzdev.com", // PLACEHOLDER: replace with the live domain
 
   supabase: {
-    url: "", // PLACEHOLDER: https://YOUR-PROJECT.supabase.co
-    anonKey: "", // PLACEHOLDER: anon public key (safe to publish)
+    url: "https://fbfkahgynbfbivfknfqe.supabase.co", // PLACEHOLDER: https://YOUR-PROJECT.supabase.co
+    anonKey: "sb_publishable_cOl0mxRmyi7_LravAXuWfw_tj_EtbBS", // PLACEHOLDER: anon public key (safe to publish)
     bucket: "media",
   },
 
@@ -35,18 +35,5 @@ window.TEENZDEV = {
     templateId: "", // PLACEHOLDER: EmailJS template ID
   },
 
-  /* Hosted payment pages. Create one link per provider in its dashboard:
-     Razorpay: Dashboard > Payment Pages (or a Payment Button link)
-     Stripe:   Dashboard > Payment links
-     Paste only the public https:// link. No API keys go in this file. */
-  payments: {
-    razorpay: {
-      label: "Razorpay",
-      link: "", // PLACEHOLDER: https://razorpay.me/@your-page
-    },
-    stripe: {
-      label: "Stripe",
-      link: "", // PLACEHOLDER: https://buy.stripe.com/xxxx
-    },
-  },
+  
 };
