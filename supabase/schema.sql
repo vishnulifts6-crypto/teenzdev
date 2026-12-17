@@ -282,7 +282,7 @@ values (
   '{"bg":"#0b0c10","surface":"#171922","text":"#f5f5f7","muted":"#a1a1aa","accent":"#9b83ff","secondary":"#f5f5f7"}'::jsonb,
   '{"hero_headline":"We Build\nDigital Experiences\nThat Matter.","hero_description":"From creative websites to powerful digital solutions, we transform ideas into meaningful online experiences.","tagline":"Young Minds. Big Digital Ideas.","about_heading":"Small studio energy. Senior attention to every detail.","about_text":"You work directly with the people who design and build your site. No handoffs, no ticket queues and no work that is hard to maintain later.","cta_primary_label":"Start a project","cta_primary_url":"contact.html","cta_secondary_label":"Explore our work","cta_secondary_url":"work.html","hero_image_url":""}'::jsonb,
   '{"default_title":"TEENZDEV — Web Development Studio for Modern Brands","default_description":"TEENZDEV is an independent web development studio building modern websites, e-commerce experiences and digital products. Young minds, big digital ideas.","favicon_url":"assets/icons/favicon.png","og_image_url":"assets/images/og-cover.png"}'::jsonb,
-  '{"email":"hello@teenzdev.com","whatsapp":"","instagram":"https://www.instagram.com/teenzdev"}'::jsonb
+  '{"email":"teenzdev@gmail.com","whatsapp":"","instagram":"https://www.instagram.com/teenz.dev"}'::jsonb
 )
 on conflict (id) do nothing;
 

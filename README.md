@@ -81,9 +81,9 @@ All public settings are in `assets/js/config.js`:
 window.TEENZDEV = {
   siteUrl: "https://www.teenzdev.com",            // PLACEHOLDER
   contact: {
-    email: "hello@teenzdev.com",                  // PLACEHOLDER
+    email: "teenzdev@gmail.com",                  // PLACEHOLDER
     whatsapp: "",                                 // PLACEHOLDER (digits only, e.g. 919876543210)
-    instagram: "https://www.instagram.com/teenzdev" // PLACEHOLDER
+    instagram: "https://www.instagram.com/teenz.dev" // PLACEHOLDER
   },
   emailjs: {
     publicKey: "",                                // PLACEHOLDER
