@@ -30,9 +30,9 @@ window.TEENZDEV = {
   },
 
   emailjs: {
-    publicKey: "", // PLACEHOLDER: EmailJS public key
-    serviceId: "", // PLACEHOLDER: EmailJS service ID
-    templateId: "", // PLACEHOLDER: EmailJS template ID
+    publicKey: "4OmSpOAvgbarITmPJ", // PLACEHOLDER: EmailJS public key
+    serviceId: "service_kugxxsl", // PLACEHOLDER: EmailJS service ID
+    templateId: "template_mvpjzbm", // PLACEHOLDER: EmailJS template ID
   },
 
   
