@@ -15,8 +15,8 @@ No framework, no CSS library, no build step required for development.
 | Home | `index.html` | Hero, services, featured work, why TEENZDEV, process, CTA |
 | About | `about.html` | Studio introduction, vision, mission, approach, values |
 | Services | `services.html` | Eight service sections with anchors, benefits and tech |
-| Work | `work.html` | Filterable gallery of nine clearly labelled concept projects |
-| Project details | `project-details.html` | Reusable concept project template (`?project=slug`) |
+| Work | `work.html` | Filterable gallery of live projects |
+| Project details | `project-details.html` | Reusable project template (`?project=slug`) |
 | Contact | `contact.html` | Validated enquiry form, contact methods, FAQ |
 | Not found | `404.html` | Friendly error page (`noindex`) |
 | Admin sign in | `admin-login.html` | Supabase Auth sign in (`noindex`) |
@@ -148,22 +148,23 @@ internal links at the same time.
 
 ---
 
-## 5. Replace the demo projects
+## 5. Projects
 
-All nine projects are concepts, not client work, and are labelled "Concept" in
-the interface. To add real work:
+All three projects in `PROJECTS` are live websites (Sharma Furniture, Gaming
+Circles, O2 Fitness). To add a new project:
 
-1. Add the screenshot to `assets/images/projects/` (WebP or AVIF preferred,
-   1200 × 900, compressed).
-2. Add an entry to `PROJECTS` in `assets/js/projects.js` with the same fields.
+1. Add the screenshot to `assets/images/projects/` (JPEG, 1200 × 900,
+   compressed) and one detail crop (1200 × 640).
+2. Add an entry to `PROJECTS` in `assets/js/projects.js` with the same fields,
+   including `liveUrl`, `detail` and `categoryKey`.
 3. Add a card to `work.html` with `data-category` set to one of:
-   `business`, `ecommerce`, `restaurant`, `landing`, `creative`, `portfolio`.
-4. Update the filter counts in the buttons and `data-work-count`.
-5. Remove the concept label only when the work is real and approved by the client.
-6. Update `sitemap.xml` `lastmod` when content really changes.
+   `business`, `gaming`, `fitness`.
+4. Update the filter counts in the buttons, `data-work-count`, the hero meta
+   and the JSON-LD `ItemList`.
+5. Update `sitemap.xml` `lastmod` when content really changes.
 
 Project detail pages use `project-details.html?project=slug`. The default page
-content is the Kova concept, so the page still works without JavaScript.
+content is Sharma Furniture, so the page still works without JavaScript.
 
 ---
 

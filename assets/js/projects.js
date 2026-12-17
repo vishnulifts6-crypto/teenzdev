@@ -4,7 +4,7 @@
    featured grid on the homepage.
 
    Content comes from the admin panel (Supabase) when it is configured and has
-   published projects. Otherwise the built-in concept projects below are used,
+   published projects. Otherwise the built-in live projects below are used,
    so the site keeps its content without a backend.
    ========================================================================== */
 
@@ -12,158 +12,68 @@
   "use strict";
 
   var PROJECTS = {
-    "kova-coffee": {
-      title: "Kova Coffee Roasters",
-      category: "Restaurant Websites",
-      year: "2026",
-      status: "Concept project",
-      summary: "A warm, editorial website for a small-batch coffee roaster, built around the ritual of a slow morning.",
-      overview: [
-        "Kova needed a site that felt like the room it serves: quiet, warm and carefully arranged. The homepage opens on a large type-led hero, then moves into the current menu and the origin story without a single distracting element.",
-        "The layout gives each section room to breathe, so the coffee menu stays readable on a phone in one hand while the brand story holds attention on a larger screen.",
-      ],
-      design: "An earthy palette, a generous editorial grid and one restrained accent colour carry the brand. Menu items use simple rows with clear prices, so the page never feels like a PDF.",
-      development: "Built as semantic HTML and modern CSS, with a small amount of JavaScript for the menu toggle. Images are compressed and lazy-loaded, and the whole site ships as static files.",
-      tech: ["HTML5", "CSS3", "Vanilla JavaScript", "GSAP"],
-      services: ["Website Development", "Storytelling"],
-      image: "assets/images/projects/kova-coffee.svg",
-      mobile: "assets/images/projects/kova-coffee-mobile.svg",
-    },
-    "arcform": {
-      title: "Arcform Architecture",
+    "sharma-furniture": {
+      title: "Sharma Furniture",
       category: "Business Websites",
+      categoryKey: "business",
       year: "2026",
-      status: "Concept project",
-      summary: "A precise, dark portfolio site for a structural design practice.",
+      status: "Live project",
+      client: "Sharma Furniture",
+      summary: "A complete furniture store website with a bold hero, product collection and enquiry form, designed and built by TEENZDEV.",
       overview: [
-        "Arcform works on complex buildings, so the site had to explain the practice without clutter. A dark canvas, thin drawing lines and a strict type scale put the work first.",
-        "Project pages lead with large images and short captions. The studio information stays on one page, so a potential client can understand the practice in a single visit.",
+        "Sharma Furniture needed a website that makes a premium furniture range easy to browse. The homepage opens with a strong hero image and headline, then moves into trust points, featured products and a simple contact form.",
+        "The full website was designed and built by TEENZDEV: the layout, the dark-and-gold look, the product cards and the responsive structure that carries the page from desktop to phone.",
       ],
-      design: "The visual language borrows from technical drawings: hairline rules, figure labels and a steel blue accent that marks the active element.",
-      development: "Static HTML with a CSS grid system and accessible navigation. The image gallery uses native lazy loading to keep the first view fast.",
-      tech: ["HTML5", "CSS3", "Vanilla JavaScript"],
-      services: ["Business Website Development", "Storytelling"],
-      image: "assets/images/projects/arcform.svg",
-      mobile: "assets/images/projects/arcform-mobile.svg",
+      design: "A deep black canvas with warm gold accents, bold display type and large product photography. Clear sections keep the range easy to scan and the enquiry button always in reach.",
+      development: "Built with semantic HTML5, modern CSS and JavaScript. The page is light, loads fast and works on phones, tablets and desktops. The site is live and hosted on Vercel.",
+      tech: ["HTML5", "CSS3", "JavaScript", "Responsive design"],
+      services: ["Website Development"],
+      image: "assets/images/projects/sharma-furniture.jpg",
+      detail: "assets/images/projects/sharma-furniture-detail-1.jpg",
+      liveUrl: "https://sharmafurniture.vercel.app/",
+      concept: false,
     },
-    "northline-studio": {
-      title: "Northline Studio",
-      category: "Portfolio Websites",
+    "gaming-circles": {
+      title: "Gaming Circles",
+      category: "Gaming Websites",
+      categoryKey: "gaming",
       year: "2026",
-      status: "Concept project",
-      summary: "An independent design practice presented with confidence and restraint.",
+      status: "Live project",
+      client: "Gaming Circles",
+      summary: "A bold gaming centre website with RTX gaming PCs, PS5 consoles, VR stations, pricing plans and a session booking form.",
       overview: [
-        "Northline needed a portfolio that reads like a printed catalogue. The homepage carries one large statement, then three selected projects with generous captions.",
-        "Each case study keeps the same rhythm: context, approach and result. The consistency helps a visitor compare work quickly.",
+        "Gaming Circles is a gaming centre in Chennai. The website shows its high-end PCs, PS5 consoles and VR stations, then moves into popular games, customer reviews, setup details, pricing plans and common questions. A session booking form sits in the contact section.",
+        "The whole website was designed and built by TEENZDEV: the layout, the racing display type, the neon green accent and the sections that carry a visitor from the first screen to a booking.",
       ],
-      design: "High-contrast monochrome with a single lime accent. Oversized type does the work that decoration usually does.",
-      development: "A static build with fluid type, a lightbox-free gallery and no third-party layout libraries. The page scores well on mobile because it only loads what is visible.",
-      tech: ["HTML5", "CSS3", "GSAP", "ScrollTrigger"],
-      services: ["Website Development", "Storytelling"],
-      image: "assets/images/projects/northline-studio.svg",
-      mobile: "assets/images/projects/northline-studio-mobile.svg",
+      design: "A deep navy canvas with a bright neon green accent and a wide display typeface. The hero puts the brand name first, with two clear buttons: Book Now and Explore Games.",
+      development: "Built with semantic HTML5, modern CSS and JavaScript. The page uses a clear section structure, an FAQ block and a booking form, and works on phones, tablets and desktops. The site is live and hosted on Vercel.",
+      tech: ["HTML5", "CSS3", "JavaScript", "Responsive design"],
+      services: ["Website Development"],
+      image: "assets/images/projects/gaming-circles.jpg",
+      detail: "assets/images/projects/gaming-circles-detail-1.jpg",
+      liveUrl: "https://gamingcircles.vercel.app/",
+      concept: false,
     },
-    "statiq": {
-      title: "Statiq Analytics",
-      category: "Landing Pages",
+    "o2-fitness": {
+      title: "O2 Fitness",
+      category: "Fitness Websites",
+      categoryKey: "fitness",
       year: "2026",
-      status: "Concept project",
-      summary: "A focused product landing page built to explain one idea in one screen.",
+      status: "Live project",
+      client: "O2 Fitness",
+      summary: "A premium training studio website with a bold hero, membership plan, six training services and a clear join path.",
       overview: [
-        "Statiq sells product analytics, a crowded category. The page leads with a plain promise and a single call to action, then supports it with three concrete features.",
-        "Nothing competes with the sign-up button. The page is short on purpose, because a landing page has one job.",
+        "O2 Fitness is a premium training studio. The homepage opens with a large bold headline, studio numbers and two clear buttons. Below it, a membership card and a personal coaching card sit side by side, followed by the six training services the studio offers.",
+        "The whole website was designed and built by TEENZDEV: the layout, the violet and lime colour system, the membership card and the responsive structure that carries the page from desktop to phone.",
       ],
-      design: "A dark interface with a bright lime accent reserved for actions only. Type is large, spacing is even, and the product screenshot sits above the fold on desktop.",
-      development: "Hand-written HTML and CSS with a small GSAP reveal. The page loads no framework and no analytics beyond what the owner adds.",
-      tech: ["HTML5", "CSS3", "GSAP", "Vanilla JavaScript"],
-      services: ["Landing Page Development", "Website Performance Optimization"],
-      image: "assets/images/projects/statiq.svg",
-      mobile: "assets/images/projects/statiq-mobile.svg",
-    },
-    "maison-aurel": {
-      title: "Maison Aurel",
-      category: "E-commerce",
-      year: "2026",
-      status: "Concept project",
-      summary: "A calm storefront for a small collection of considered home objects.",
-      overview: [
-        "Maison Aurel sells a short list of objects, not a catalogue. The storefront keeps the collection on one page with honest photography and clear prices.",
-        "Product pages give the material, size and care notes in a plain table, so a buyer can decide without contacting support.",
-      ],
-      design: "An ivory background, warm clay accent and a serif display face give the store an editorial feel. Product cards stay square and consistent.",
-      development: "A static front end designed to sit on top of any commerce platform. Cart and checkout logic stay with the platform, so the site stays simple and secure.",
-      tech: ["HTML5", "CSS3", "Vanilla JavaScript", "Commerce integration ready"],
-      services: ["E-commerce Development", "Storytelling"],
-      image: "assets/images/projects/maison-aurel.svg",
-      mobile: "assets/images/projects/maison-aurel-mobile.svg",
-    },
-    "fieldnote": {
-      title: "Fieldnote Journal",
-      category: "Creative Websites",
-      year: "2026",
-      status: "Concept project",
-      summary: "An online journal for slow travel, built around reading rather than scrolling.",
-      overview: [
-        "Fieldnote publishes long essays about places. The site puts the reading experience first with a measured column, quiet typography and no pop-ups.",
-        "Issue pages group stories by theme, and each story carries a short note on where it was written.",
-      ],
-      design: "Deep green, warm paper tones and an italic serif for headlines. A dotted circle motif marks each issue without adding weight.",
-      development: "Static pages generated from a simple list of stories. Reading time is estimated on the client, and images use responsive sizes.",
-      tech: ["HTML5", "CSS3", "Vanilla JavaScript"],
-      services: ["Website Development", "Website Redesign"],
-      image: "assets/images/projects/fieldnote.svg",
-      mobile: "assets/images/projects/fieldnote-mobile.svg",
-    },
-    "orbit-labs": {
-      title: "Orbit Labs",
-      category: "Business Websites",
-      year: "2026",
-      status: "Concept project",
-      summary: "A clear company site for a small product studio with a wide range of work.",
-      overview: [
-        "Orbit Labs builds products for other companies. The challenge was to show range without looking scattered, so the site groups work by outcome rather than by industry.",
-        "A short capabilities section sits beside the work, and a single contact page replaces a long enquiry form.",
-      ],
-      design: "Deep indigo surfaces with a violet accent. Diagrams explain the studio's process, and the composition stays quiet around them.",
-      development: "Semantic sections, a sticky navigation and scroll-linked reveals built with GSAP. All effects stop when the visitor asks for reduced motion.",
-      tech: ["HTML5", "CSS3", "GSAP", "ScrollTrigger"],
-      services: ["Website Development", "Business Website Development"],
-      image: "assets/images/projects/orbit-labs.svg",
-      mobile: "assets/images/projects/orbit-labs-mobile.svg",
-    },
-    "atelier-nine": {
-      title: "Atelier Nine",
-      category: "E-commerce",
-      year: "2026",
-      status: "Concept project",
-      summary: "A minimal store for a furniture and object atelier.",
-      overview: [
-        "Atelier Nine makes small runs of furniture. The store presents each piece with dimensions, finish options and a lead time, because those details decide the sale.",
-        "The checkout path stays short: collection, product, bag. No account is required to buy.",
-      ],
-      design: "Stone, sand and charcoal tones with a single bronze accent. Photography is framed in generous margins.",
-      development: "A static storefront front end with an accessible product gallery. The build is ready to connect to a commerce back end when the client is ready.",
-      tech: ["HTML5", "CSS3", "Vanilla JavaScript"],
-      services: ["E-commerce Development", "Website Performance Optimization"],
-      image: "assets/images/projects/atelier-nine.svg",
-      mobile: "assets/images/projects/atelier-nine-mobile.svg",
-    },
-    "common-ground": {
-      title: "Common Ground",
-      category: "Restaurant Websites",
-      year: "2026",
-      status: "Concept project",
-      summary: "A neighbourhood restaurant site that makes booking simple.",
-      overview: [
-        "Common Ground serves a short seasonal menu. The site shows today's hours, the current menu and a booking button without asking the visitor to hunt.",
-        "The menu is written as plain text, so it stays readable, searchable and easy to update.",
-      ],
-      design: "Terracotta, cream and dark brown, with a large circular plate motif. Type is friendly and slightly larger than usual for easy reading in low light.",
-      development: "Lightweight static pages with a print-friendly menu and a booking link that opens the restaurant's reservation system.",
-      tech: ["HTML5", "CSS3", "Vanilla JavaScript"],
-      services: ["Website Development", "Website Redesign"],
-      image: "assets/images/projects/common-ground.svg",
-      mobile: "assets/images/projects/common-ground-mobile.svg",
+      design: "A dark violet canvas with a bright lime accent and large bold type. Rounded cards hold the membership plan and the coaching offer, so each option is easy to compare.",
+      development: "Built with semantic HTML5, modern CSS and JavaScript. The page is light, loads fast and works on phones, tablets and desktops. The site is live and hosted on Vercel.",
+      tech: ["HTML5", "CSS3", "JavaScript", "Responsive design"],
+      services: ["Website Development"],
+      image: "assets/images/projects/o2-fitness.jpg",
+      detail: "assets/images/projects/o2-fitness-detail-1.jpg",
+      liveUrl: "https://o2fitnessreplica.vercel.app/",
+      concept: false,
     },
   };
 
@@ -205,18 +115,19 @@
     };
   }
 
-  /* Returns the published admin projects, or the built-in concepts. */
+  /* Returns the published admin projects, or the built-in projects. */
   function projectList() {
     var data = cms();
     if (data && data.projects && data.projects.length) {
       return data.projects.map(fromRow);
     }
     return Object.keys(PROJECTS).map(function (slug) {
-      var project = Object.assign({}, PROJECTS[slug], {
+      var raw = PROJECTS[slug];
+      var project = Object.assign({}, raw, {
         slug: slug,
-        categoryKey: "",
-        concept: true,
-        liveUrl: "",
+        categoryKey: raw.categoryKey || "",
+        concept: !raw.liveUrl,
+        liveUrl: raw.liveUrl || "",
       });
       return project;
     });
@@ -380,6 +291,8 @@
 
     setText("[data-project-title]", project.title);
     setText("[data-project-crumb]", project.title);
+    setText("[data-project-eyebrow]", project.concept ? "Concept project" : "Live project");
+    setText("[data-project-client]", project.concept ? "None — concept" : (project.client || "Client project"));
     setText("[data-project-description]", project.summary);
     setText("[data-project-summary]", project.summary);
     setText("[data-project-category]", project.category);
@@ -410,6 +323,20 @@
       hero.alt = project.title + " website preview";
     }
 
+    var bannerText = detail.querySelector(".demo-banner p");
+    if (bannerText) {
+      bannerText.innerHTML = project.concept
+        ? "<strong>Demo status:</strong> this is a TEENZDEV concept project, not paid client work. It shows our design and build approach."
+        : "<strong>Live project:</strong> designed and built by TEENZDEV. The button below opens the published website.";
+    }
+
+    var liveNote = detail.querySelector("[data-project-live-note]");
+    if (liveNote) {
+      liveNote.textContent = project.liveUrl
+        ? "Live website: " + project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "") + ". Open the live site with the button above."
+        : "Live website: not available. This concept was built as a design study, so there is no public URL to visit.";
+    }
+
     var gallery = detail.querySelector("[data-project-gallery]");
     if (gallery && project.image) {
       gallery.innerHTML =
@@ -420,8 +347,12 @@
             '" alt="' + escapeHtml(project.title) + ' mobile layout" width="480" height="900" loading="lazy" decoding="async"></figure>'
           : "") +
         (PROJECTS[project.slug]
-          ? '<figure class="gallery__item"><img src="assets/images/projects/' + escapeHtml(project.slug) +
-            '-detail-1.svg" alt="' + escapeHtml(project.title) + ' typography and colour system" width="900" height="640" loading="lazy" decoding="async"></figure>'
+          ? (function () {
+              var raw = PROJECTS[project.slug];
+              var detailImg = raw.detail || ("assets/images/projects/" + project.slug + "-detail-1.svg");
+              return '<figure class="gallery__item"><img src="' + escapeHtml(detailImg) +
+                '" alt="' + escapeHtml(project.title) + ' website sections detail" width="1200" height="640" loading="lazy" decoding="async"></figure>';
+            })()
           : "");
     }
 
@@ -479,6 +410,31 @@
     if (meta) {
       meta.setAttribute("content", project.summary + " A TEENZDEV " + project.status.toLowerCase() + " in " + project.category + ".");
     }
+
+    try {
+      var ld = document.querySelector('script[type="application/ld+json"]');
+      if (ld) {
+        var data = JSON.parse(ld.textContent);
+        var graph = data["@graph"] || [];
+        var pageUrl = "https://www.teenzdev.com/project-details.html?project=" + encodeURIComponent(project.slug);
+        graph.forEach(function (node) {
+          if (node["@type"] === "CreativeWork") {
+            node.name = project.title;
+            node.url = pageUrl;
+            node.description = project.summary + " A TEENZDEV " + project.status.toLowerCase() + " in " + project.category + ".";
+            node.genre = project.category;
+            node.image = "https://www.teenzdev.com/" + project.image;
+            if (project.liveUrl) node.sameAs = project.liveUrl;
+            else delete node.sameAs;
+          }
+          if (node["@type"] === "BreadcrumbList" && node.itemListElement && node.itemListElement[2]) {
+            node.itemListElement[2].name = project.title;
+            node.itemListElement[2].item = pageUrl;
+          }
+        });
+        ld.textContent = JSON.stringify(data);
+      }
+    } catch (error) {}
   }
 
   function update() {
