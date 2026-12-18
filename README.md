@@ -14,7 +14,7 @@ No framework, no CSS library, no build step required for development.
 | --- | --- | --- |
 | Home | `index.html` | Hero, services, featured work, why TEENZDEV, process, CTA |
 | About | `about.html` | Studio introduction, vision, mission, approach, values |
-| Services | `services.html` | Eight service sections with anchors, benefits and tech |
+| Services | `services.html` | Nine service sections with anchors, benefits and tech |
 | Work | `work.html` | Filterable gallery of live projects |
 | Project details | `project-details.html` | Reusable project template (`?project=slug`) |
 | Contact | `contact.html` | Validated enquiry form, contact methods, FAQ |
@@ -79,7 +79,7 @@ All public settings are in `assets/js/config.js`:
 
 ```js
 window.TEENZDEV = {
-  siteUrl: "https://www.teenzdev.com",            // PLACEHOLDER
+  siteUrl: "https://teenzdev-web.vercel.app",            // PLACEHOLDER
   contact: {
     email: "teenzdev@gmail.com",                  // PLACEHOLDER
     whatsapp: "",                                 // PLACEHOLDER (digits only, e.g. 919876543210)
@@ -97,7 +97,7 @@ window.TEENZDEV = {
 - **WhatsApp**: set a full international number with digits only. Until it is set,
   WhatsApp links stay hidden (no broken links).
 - **Instagram**: set the real profile URL.
-- **Domain**: replace `https://www.teenzdev.com` in all HTML canonical/Open Graph
+- **Domain**: replace `https://teenzdev-web.vercel.app` in all HTML canonical/Open Graph
   tags, JSON-LD, `sitemap.xml` and `robots.txt`. A find-and-replace across the
   project is enough.
 
@@ -288,9 +288,8 @@ Not verified, because it needs real credentials or external tools:
 
 ## 9. Remaining placeholders
 
-Search the project for `PLACEHOLDER` and `teenzdev.com`:
+Search the project for `PLACEHOLDER`:
 
-- Domain in canonical, Open Graph, JSON-LD, sitemap and robots
 - Real email address, WhatsApp number and Instagram profile
 - Supabase project URL and anon key in `assets/js/config.js`
 - EmailJS public key, service ID and template ID

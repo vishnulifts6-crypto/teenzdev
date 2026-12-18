@@ -15,7 +15,7 @@
    ========================================================================== */
 
 window.TEENZDEV = {
-  siteUrl: "https://www.teenzdev.com", // PLACEHOLDER: replace with the live domain
+  siteUrl: "https://teenzdev-web.vercel.app",
 
   supabase: {
     url: "https://fbfkahgynbfbivfknfqe.supabase.co", // PLACEHOLDER: https://YOUR-PROJECT.supabase.co
