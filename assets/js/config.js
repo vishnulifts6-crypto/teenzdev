@@ -25,7 +25,7 @@ window.TEENZDEV = {
 
   contact: {
     email: "teenzdev@gmail.com", // PLACEHOLDER: replace with the real inbox
-    whatsapp: "", // PLACEHOLDER: full international number, digits only, e.g. "919876543210"
+    whatsapp: "8072897285", // PLACEHOLDER: full international number, digits only, e.g. "919876543210"
     instagram: "https://www.instagram.com/teenz.dev", // PLACEHOLDER: the real profile
   },
 
