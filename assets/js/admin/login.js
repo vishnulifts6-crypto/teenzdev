@@ -8,8 +8,8 @@ const config = (window.TEENZDEV && window.TEENZDEV.supabase) || {};
 const configured = Boolean(config.url && config.anonKey);
 
 const form = document.getElementById("login-form");
-const emailInput = document.getElementById("teenzdev@gmail.com");
-const passwordInput = document.getElementById("66666666");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
 const submit = document.getElementById("login-submit");
 const status = document.getElementById("login-status");
 const setupNotice = document.getElementById("setup-notice");
