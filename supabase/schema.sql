@@ -155,6 +155,25 @@ create trigger settings_touch before update on public.site_settings
   for each row execute function public.touch_updated_at();
 
 -- ---------------------------------------------------------------------------
+-- 8b. Table permissions for the browser roles
+-- ---------------------------------------------------------------------------
+-- Row Level Security (below) decides which rows each role can touch. These
+-- grants let the roles reach the tables at all. Without them every request
+-- fails with "permission denied for table ...".
+grant select on public.admins to authenticated;
+grant select on public.site_settings to anon, authenticated;
+grant select on public.projects to anon, authenticated;
+grant select on public.services to anon, authenticated;
+grant select on public.testimonials to anon, authenticated;
+grant insert on public.enquiries to anon, authenticated;
+grant insert, update, delete on public.site_settings to authenticated;
+grant insert, update, delete on public.projects to authenticated;
+grant insert, update, delete on public.services to authenticated;
+grant insert, update, delete on public.testimonials to authenticated;
+grant select, update, delete on public.enquiries to authenticated;
+grant select, insert on public.activity_log to authenticated;
+
+-- ---------------------------------------------------------------------------
 -- 9. Row Level Security
 -- ---------------------------------------------------------------------------
 alter table public.admins enable row level security;
