@@ -8,8 +8,9 @@
 --   * an admins table used by Row Level Security
 --   * RLS policies: visitors read published content only, admins write
 --   * a public "media" storage bucket for project and site images
+--   * the admin sign-in account (teenzdev@gmail.com)
 --
--- After running it, create the first admin user (see supabase/README.md).
+-- Safe to run more than once. It keeps existing data.
 -- ============================================================================
 
 create extension if not exists "pgcrypto";
@@ -306,8 +307,49 @@ values (
 on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------------------
--- 12. First admin (optional, run after creating the user in Authentication)
+-- 12. First admin account (created if missing, password set if present)
 -- ---------------------------------------------------------------------------
--- insert into public.admins (user_id, email)
--- select id, email from auth.users where email = 'teenzdev@gmail.com'
--- on conflict (user_id) do nothing;
+-- Change the email and password below before you run this on a live project.
+do $$
+declare
+  admin_email text := 'teenzdev@gmail.com';
+  admin_password text := '66666666';
+  uid uuid;
+begin
+  select id into uid from auth.users where email = admin_email;
+
+  if uid is null then
+    uid := gen_random_uuid();
+    insert into auth.users (
+      id, instance_id, aud, role, email, encrypted_password,
+      email_confirmed_at, raw_app_meta_data, raw_user_meta_data,
+      created_at, updated_at
+    ) values (
+      uid, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+      admin_email, crypt(admin_password, gen_salt('bf')),
+      now(), '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb,
+      now(), now()
+    );
+  else
+    update auth.users
+    set encrypted_password = crypt(admin_password, gen_salt('bf')),
+        email_confirmed_at = coalesce(email_confirmed_at, now()),
+        updated_at = now()
+    where id = uid;
+  end if;
+
+  insert into auth.identities (
+    id, user_id, identity_data, provider, provider_id,
+    last_sign_in_at, created_at, updated_at
+  )
+  select gen_random_uuid(), uid,
+    jsonb_build_object('sub', uid::text, 'email', admin_email, 'email_verified', true, 'phone_verified', false),
+    'email', uid::text, now(), now(), now()
+  where not exists (
+    select 1 from auth.identities where user_id = uid and provider = 'email'
+  );
+
+  insert into public.admins (user_id, email)
+  values (uid, admin_email)
+  on conflict (user_id) do update set email = excluded.email;
+end $$;
