@@ -9,4 +9,4 @@ Disallow: /admin-login.html
 Disallow: /admin-dashboard.html
 
 # Sitemap
-Sitemap: https://teenzdev-web.vercel.app/sitemap.xml
+Sitemap: https://teenzdev.vercel.app/sitemap.xml

@@ -79,7 +79,7 @@ All public settings are in `assets/js/config.js`:
 
 ```js
 window.TEENZDEV = {
-  siteUrl: "https://teenzdev-web.vercel.app",            // PLACEHOLDER
+  siteUrl: "https://teenzdev.vercel.app",            // PLACEHOLDER
   contact: {
     email: "teenzdev@gmail.com",                  // PLACEHOLDER
     whatsapp: "",                                 // PLACEHOLDER (digits only, e.g. 919876543210)
@@ -97,7 +97,7 @@ window.TEENZDEV = {
 - **WhatsApp**: set a full international number with digits only. Until it is set,
   WhatsApp links stay hidden (no broken links).
 - **Instagram**: set the real profile URL.
-- **Domain**: replace `https://teenzdev-web.vercel.app` in all HTML canonical/Open Graph
+- **Domain**: replace `https://teenzdev.vercel.app` in all HTML canonical/Open Graph
   tags, JSON-LD, `sitemap.xml` and `robots.txt`. A find-and-replace across the
   project is enough.
 

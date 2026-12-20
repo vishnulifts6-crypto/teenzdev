@@ -15,7 +15,7 @@
    ========================================================================== */
 
 window.TEENZDEV = {
-  siteUrl: "https://teenzdev-web.vercel.app",
+  siteUrl: "https://teenzdev.vercel.app",
 
   supabase: {
     url: "https://fbfkahgynbfbivfknfqe.supabase.co", // PLACEHOLDER: https://YOUR-PROJECT.supabase.co

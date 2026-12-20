@@ -416,14 +416,14 @@
       if (ld) {
         var data = JSON.parse(ld.textContent);
         var graph = data["@graph"] || [];
-        var pageUrl = "https://teenzdev-web.vercel.app/project-details.html?project=" + encodeURIComponent(project.slug);
+        var pageUrl = "https://teenzdev.vercel.app/project-details.html?project=" + encodeURIComponent(project.slug);
         graph.forEach(function (node) {
           if (node["@type"] === "CreativeWork") {
             node.name = project.title;
             node.url = pageUrl;
             node.description = project.summary + " A TEENZDEV " + project.status.toLowerCase() + " in " + project.category + ".";
             node.genre = project.category;
-            node.image = "https://teenzdev-web.vercel.app/" + project.image;
+            node.image = "https://teenzdev.vercel.app/" + project.image;
             if (project.liveUrl) node.sameAs = project.liveUrl;
             else delete node.sameAs;
           }
