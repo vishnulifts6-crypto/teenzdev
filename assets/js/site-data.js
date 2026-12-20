@@ -103,6 +103,23 @@
     });
   }
 
+  /* New hero lines use the CSS start state (translateY(110%)). The first GSAP
+     animation has already run on the old lines, so show the new lines here. */
+  function revealHeadline(headline) {
+    var spans = headline.querySelectorAll(".hero__line > span");
+    if (!spans.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.gsap && !reduce && !document.documentElement.classList.contains("no-gsap")) {
+      window.gsap.fromTo(
+        spans,
+        { yPercent: 110 },
+        { yPercent: 0, duration: 1.05, stagger: 0.1, ease: "power4.out" }
+      );
+    } else {
+      spans.forEach(function (span) { span.style.transform = "none"; });
+    }
+  }
+
   function applyContent(content) {
     if (!content) return;
 
@@ -111,12 +128,19 @@
       var lines = String(content.hero_headline).split("\n").filter(function (line) {
         return line.trim() !== "";
       });
-      headline.innerHTML = lines.map(function (line, index) {
-        var inner = index === 1
-          ? '<span class="hero__accent">' + escapeHtml(line) + "</span>"
-          : escapeHtml(line);
-        return '<span class="hero__line"><span>' + inner + "</span></span>";
-      }).join("");
+      var currentLines = Array.prototype.map.call(
+        headline.querySelectorAll(".hero__line > span"),
+        function (node) { return node.textContent.trim(); }
+      );
+      if (lines.join("\n") !== currentLines.join("\n")) {
+        headline.innerHTML = lines.map(function (line, index) {
+          var inner = index === 1
+            ? '<span class="hero__accent">' + escapeHtml(line) + "</span>"
+            : escapeHtml(line);
+          return '<span class="hero__line"><span>' + inner + "</span></span>";
+        }).join("");
+        revealHeadline(headline);
+      }
     }
 
     setText(".hero__desc", content.hero_description);
@@ -213,14 +237,21 @@
   /* ---------- Contact details ---------- */
   function applyContact(contact) {
     if (!contact) return;
-    if (contact.email) {
+    var fallback = (window.TEENZDEV && window.TEENZDEV.contact) || {};
+
+    // Old placeholder values in the database must not replace the real
+    // contact details that are set in config.js and in the HTML.
+    var email = String(contact.email || "").trim();
+    if (/^(hello@teenzdev\.com|you@example\.com)$/i.test(email)) email = fallback.email || "";
+    if (email) {
       document.querySelectorAll("[data-email]").forEach(function (node) {
-        node.setAttribute("href", "mailto:" + contact.email);
-        if (node.hasAttribute("data-email-text")) node.textContent = contact.email;
+        node.setAttribute("href", "mailto:" + email);
+        if (node.hasAttribute("data-email-text")) node.textContent = email;
       });
     }
+    var digits = String(contact.whatsapp || "").replace(/[^\d]/g, "");
+    if (!digits) digits = String(fallback.whatsapp || "").replace(/[^\d]/g, "");
     document.querySelectorAll("[data-whatsapp]").forEach(function (node) {
-      var digits = String(contact.whatsapp || "").replace(/[^\d]/g, "");
       if (digits) {
         node.setAttribute("href", "https://wa.me/" + digits);
         node.hidden = false;
