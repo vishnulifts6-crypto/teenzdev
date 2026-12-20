@@ -104,20 +104,14 @@
   }
 
   /* New hero lines use the CSS start state (translateY(110%)). The first GSAP
-     animation has already run on the old lines, so show the new lines here. */
+     animation has already run on the old lines, so show the new lines here
+     with inline styles. CSS rules lose to inline styles. */
   function revealHeadline(headline) {
-    var spans = headline.querySelectorAll(".hero__line > span");
-    if (!spans.length) return;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (window.gsap && !reduce && !document.documentElement.classList.contains("no-gsap")) {
-      window.gsap.fromTo(
-        spans,
-        { yPercent: 110 },
-        { yPercent: 0, duration: 1.05, stagger: 0.1, ease: "power4.out" }
-      );
-    } else {
-      spans.forEach(function (span) { span.style.transform = "none"; });
-    }
+    headline.querySelectorAll(".hero__line > span").forEach(function (span) {
+      span.style.transform = "none";
+      span.style.opacity = "1";
+      span.style.visibility = "visible";
+    });
   }
 
   function applyContent(content) {
@@ -128,18 +122,27 @@
       var lines = String(content.hero_headline).split("\n").filter(function (line) {
         return line.trim() !== "";
       });
-      var currentLines = Array.prototype.map.call(
-        headline.querySelectorAll(".hero__line > span"),
-        function (node) { return node.textContent.trim(); }
-      );
+      var spans = headline.querySelectorAll(".hero__line > span");
+      var currentLines = Array.prototype.map.call(spans, function (node) {
+        return node.textContent.trim();
+      });
       if (lines.join("\n") !== currentLines.join("\n")) {
-        headline.innerHTML = lines.map(function (line, index) {
-          var inner = index === 1
-            ? '<span class="hero__accent">' + escapeHtml(line) + "</span>"
-            : escapeHtml(line);
-          return '<span class="hero__line"><span>' + inner + "</span></span>";
-        }).join("");
-        revealHeadline(headline);
+        if (spans.length === lines.length) {
+          // Same number of lines: change the text in place. The old nodes keep
+          // the finished GSAP state, so the headline stays visible.
+          lines.forEach(function (line, index) {
+            spans[index].textContent = line;
+            spans[index].className = index === 1 ? "hero__accent" : "";
+          });
+        } else {
+          headline.innerHTML = lines.map(function (line, index) {
+            var inner = index === 1
+              ? '<span class="hero__accent">' + escapeHtml(line) + "</span>"
+              : escapeHtml(line);
+            return '<span class="hero__line"><span>' + inner + "</span></span>";
+          }).join("");
+          revealHeadline(headline);
+        }
       }
     }
 
