@@ -309,5 +309,5 @@ on conflict (id) do nothing;
 -- 12. First admin (optional, run after creating the user in Authentication)
 -- ---------------------------------------------------------------------------
 -- insert into public.admins (user_id, email)
--- select id, email from auth.users where email = 'teenzdev@gmail.com'
+-- select id, email from auth.users where email = 'yourcompany@gmail.com'
 -- on conflict (user_id) do nothing;
